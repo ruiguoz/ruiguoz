@@ -15,13 +15,6 @@ My projects include the **35 public repositories** on my account and **DA-WAM**.
 |:--|--:|
 | [ruiguoz/NWPU-BEAMER](https://github.com/ruiguoz/NWPU-BEAMER) | 89 |
 | [LeapWM/da-wam](https://github.com/LeapWM/da-wam) | 26 |
-| [ruiguoz/HKUSTGZ-BEAMER](https://github.com/ruiguoz/HKUSTGZ-BEAMER) | 4 |
-| [ruiguoz/Contingency-Diffusion-Planner](https://github.com/ruiguoz/Contingency-Diffusion-Planner) | 3 |
-| [ruiguoz/workbuddy-doctor](https://github.com/ruiguoz/workbuddy-doctor) | 2 |
-| [ruiguoz/awesome-codex-doctors](https://github.com/ruiguoz/awesome-codex-doctors) | 1 |
-| [ruiguoz/Bayesian-Network-Decision-Making-A-Unified-Bayesian-Framework](https://github.com/ruiguoz/Bayesian-Network-Decision-Making-A-Unified-Bayesian-Framework) | 1 |
-| [ruiguoz/handdraft_diffusion_model](https://github.com/ruiguoz/handdraft_diffusion_model) | 1 |
-| [ruiguoz/job-application-manage-skill](https://github.com/ruiguoz/job-application-manage-skill) | 1 |
 
 <details>
 <summary>My other public repositories (27 with 0 stars)</summary>
