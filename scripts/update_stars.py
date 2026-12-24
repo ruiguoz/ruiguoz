@@ -13,6 +13,8 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 USER = "ruiguoz"
+DA_WAM = "LeapWM/da-wam"
+DA_WAM_ID = 1336527102
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- stars:start -->", "<!-- stars:end -->"
 
@@ -73,6 +75,11 @@ def is_mine(repo):
     return repo["owner"]["login"].lower() == USER
 
 
+def is_personal_project(repo):
+    # DA-WAM is hosted by LeapWM but belongs in my project totals.
+    return is_mine(repo) or repo["id"] == DA_WAM_ID
+
+
 def personal_repositories():
     # The public user endpoint includes forks and archived repositories.
     page = 1
@@ -91,7 +98,8 @@ def collect():
     projects = {repo["id"]: repo for repo in personal_repositories()}
     if not projects:
         raise RuntimeError("Empty personal repository list. Keeping the previous profile.")
-    targets = set()
+    # Fetch DA-WAM even when it is missing from pull request search.
+    targets = {DA_WAM}
     for pr in pull_requests():
         # Use GitHub's author attribution. It includes delegated work even
         # when the account that opened the PR is Copilot.
@@ -105,30 +113,28 @@ def collect():
 
     for name in sorted(targets):
         repo = api(f"repos/{name}")
+        if name == DA_WAM and repo["id"] != DA_WAM_ID:
+            raise RuntimeError("Unexpected repository at the DA-WAM URL.")
         if not is_mine(repo) and not repo["private"] and not repo.get("disabled"):
             # A renamed project may have more than one path but only one ID.
             projects[repo["id"]] = repo
-    if not any(not is_mine(r) for r in projects.values()):
+    if not any(not is_personal_project(r) for r in projects.values()):
         raise RuntimeError("Empty external project list. Keeping the previous profile.")
     return sorted(projects.values(), key=lambda r: (-r["stargazers_count"], r["full_name"].lower()))
 
 
 def render(projects, today):
-    personal = sum(r["stargazers_count"] for r in projects if is_mine(r))
+    personal = sum(r["stargazers_count"] for r in projects if is_personal_project(r))
     stars = sum(r["stargazers_count"] for r in projects)
     external = stars - personal
     total = f"{stars:,}"
     svg = Template((ROOT / "scripts/stars.svg.in").read_text(encoding="utf-8")).substitute(
         total=total, personal=f"{personal:,}", external=f"{external:,}", count=len(projects),
         size=min(64, 420 // len(total)))
-    alt = (f"{total} project stars · {personal:,} on my public repositories "
+    alt = (f"{total} project stars · {personal:,} on my projects "
            f"+ {external:,} on external projects with merged contributions")
-    lines = [
-        f"![{alt}](./assets/stars.svg)", "",
-        "I count all my public repositories and other projects that have merged "
-        "at least one of my pull requests. Each repository counts once.", "",
-        "| Repository | Stars |", "|:--|--:|"
-    ]
+    mine = []
+    external_rows = []
     unstarred = []
     for repo in projects:
         name, count = repo["full_name"], repo["stargazers_count"]
@@ -136,11 +142,21 @@ def render(projects, today):
         if is_mine(repo) and count == 0:
             unstarred.append(link)
         else:
-            lines.append(f"| {link} | {count:,} |")
+            rows = mine if is_personal_project(repo) else external_rows
+            rows.append(f"| {link} | {count:,} |")
+    owned = sum(is_mine(repo) for repo in projects)
+    extra = " and **DA-WAM**" if any(r["id"] == DA_WAM_ID and not is_mine(r) for r in projects) else ""
+    lines = [
+        f"![{alt}](./assets/stars.svg)", "",
+        f"My projects include the **{owned} public repositories** on my account{extra}. "
+        "Other projects count once they merge a contribution from me.", "",
+        "| My projects | Stars |", "|:--|--:|", *mine
+    ]
     if unstarred:
         lines.extend(["", "<details>",
                       f"<summary>My other public repositories ({len(unstarred)} with 0 stars)</summary>",
                       "", *[f"- {link}" for link in unstarred], "", "</details>"])
+    lines.extend(["", "| Other projects | Stars |", "|:--|--:|", *external_rows])
     lines.extend(["", f"<sub>Updated {today} (UTC+8) · "
                   f"[Daily refresh](https://github.com/{USER}/{USER}/actions/workflows/stars.yml)</sub>"])
     return "\n".join(lines), svg
