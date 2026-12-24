@@ -7,25 +7,15 @@ I study generative planning and world models for autonomous driving at **HKUST(G
 ### Open source
 
 <!-- stars:start -->
-![116,521 project stars · 102 on my repositories + 116,419 on projects I sent PRs to](./assets/stars.svg)
+![116,521 project stars · 102 on my repositories + 116,419 on external projects](./assets/stars.svg)
 
-**6 external projects** · **5** merged · **5** open pull requests
+The total includes my public repositories and all 6 external projects where I submitted changes, including unmerged ones. Each repository counts once.
 
-Each public repository counts once, including projects with unmerged PRs.
-
-<details>
-<summary>Projects and pull requests, ranked by stars</summary>
-
-| Project | Stars | My pull requests |
-|:--|--:|:--|
-| [d2l-ai/d2l-zh](https://github.com/d2l-ai/d2l-zh) | 83,113 | [#1366](https://github.com/d2l-ai/d2l-zh/pull/1366) open · [#1364](https://github.com/d2l-ai/d2l-zh/pull/1364) open · [#1341](https://github.com/d2l-ai/d2l-zh/pull/1341) open |
-| [AtsushiSakai/PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) | 31,178 | [#1235](https://github.com/AtsushiSakai/PythonRobotics/pull/1235) merged |
-| [jannerm/diffuser](https://github.com/jannerm/diffuser) | 1,321 | [#66](https://github.com/jannerm/diffuser/pull/66) open |
-| [worldbench/awesome-vla-for-ad](https://github.com/worldbench/awesome-vla-for-ad) | 538 | [#34](https://github.com/worldbench/awesome-vla-for-ad/pull/34) merged |
-| [darcula1993/diffusion-models-class-CN](https://github.com/darcula1993/diffusion-models-class-CN) | 243 | [#16](https://github.com/darcula1993/diffusion-models-class-CN/pull/16) open |
-| [LeapWM/da-wam](https://github.com/LeapWM/da-wam) | 26 | [#10](https://github.com/LeapWM/da-wam/pull/10) merged · [#5](https://github.com/LeapWM/da-wam/pull/5) merged · [#3](https://github.com/LeapWM/da-wam/pull/3) merged |
-
-</details>
+| Projects with merged contributions | Stars |
+|:--|--:|
+| [AtsushiSakai/PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) | 31,178 |
+| [worldbench/awesome-vla-for-ad](https://github.com/worldbench/awesome-vla-for-ad) | 538 |
+| [LeapWM/da-wam](https://github.com/LeapWM/da-wam) | 26 |
 
 <sub>Updated 2026-12-24 (UTC+8) · [Daily refresh](https://github.com/ruiguoz/ruiguoz/actions/workflows/stars.yml)</sub>
 <!-- stars:end -->
