@@ -16,38 +16,7 @@ My projects include the **35 public repositories** on my account and **DA-WAM**.
 | [ruiguoz/NWPU-BEAMER](https://github.com/ruiguoz/NWPU-BEAMER) | 89 |
 | [LeapWM/da-wam](https://github.com/LeapWM/da-wam) | 26 |
 
-<details>
-<summary>My other public repositories (27 with 0 stars)</summary>
 
-- [ruiguoz/awesome-vla-for-ad](https://github.com/ruiguoz/awesome-vla-for-ad)
-- [ruiguoz/claw-code](https://github.com/ruiguoz/claw-code)
-- [ruiguoz/CleanDiffuser](https://github.com/ruiguoz/CleanDiffuser)
-- [ruiguoz/contingency-planning](https://github.com/ruiguoz/contingency-planning)
-- [ruiguoz/d2l-zh](https://github.com/ruiguoz/d2l-zh)
-- [ruiguoz/da-wam](https://github.com/ruiguoz/da-wam)
-- [ruiguoz/diffuser](https://github.com/ruiguoz/diffuser)
-- [ruiguoz/diffusers-unet-1d-condition](https://github.com/ruiguoz/diffusers-unet-1d-condition)
-- [ruiguoz/diffusion-models-class-CN](https://github.com/ruiguoz/diffusion-models-class-CN)
-- [ruiguoz/Diffusion-Planner](https://github.com/ruiguoz/Diffusion-Planner)
-- [ruiguoz/DiffusionVeteran](https://github.com/ruiguoz/DiffusionVeteran)
-- [ruiguoz/discrete-interpolants](https://github.com/ruiguoz/discrete-interpolants)
-- [ruiguoz/Goal-planning-by-pyomo](https://github.com/ruiguoz/Goal-planning-by-pyomo)
-- [ruiguoz/HKUST-GZ-Guidline](https://github.com/ruiguoz/HKUST-GZ-Guidline)
-- [ruiguoz/mac-precision-touchpad](https://github.com/ruiguoz/mac-precision-touchpad)
-- [ruiguoz/MediaCrawler](https://github.com/ruiguoz/MediaCrawler)
-- [ruiguoz/MID](https://github.com/ruiguoz/MID)
-- [ruiguoz/MTR](https://github.com/ruiguoz/MTR)
-- [ruiguoz/nuplan-devkit](https://github.com/ruiguoz/nuplan-devkit)
-- [ruiguoz/phonixer](https://github.com/ruiguoz/phonixer)
-- [ruiguoz/PythonRobotics](https://github.com/ruiguoz/PythonRobotics)
-- [ruiguoz/ruiguo_website](https://github.com/ruiguoz/ruiguo_website)
-- [ruiguoz/ruiguoz](https://github.com/ruiguoz/ruiguoz)
-- [ruiguoz/SLAM](https://github.com/ruiguoz/SLAM)
-- [ruiguoz/trace](https://github.com/ruiguoz/trace)
-- [ruiguoz/tuplan_garage](https://github.com/ruiguoz/tuplan_garage)
-- [ruiguoz/VBD](https://github.com/ruiguoz/VBD)
-
-</details>
 
 | Other projects | Stars |
 |:--|--:|
