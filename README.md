@@ -2,7 +2,7 @@
 
 I study generative planning and world models for autonomous driving at **HKUST(GZ)**. I’m interested in how a model’s predictions about the future can help a car decide what to do next.
 
-[Website](https://ruiguoz.github.io/ruiguo_website/) · [DA-WAM](https://github.com/LeapWM/da-wam) · [Contingency Diffusion Planner](https://github.com/ruiguoz/Contingency-Diffusion-Planner)
+[Website](https://ruiguoz.github.io/ruiguo_website/) · [DA-WAM](https://github.com/LeapWM/da-wam)
 
 ### Open source
 
