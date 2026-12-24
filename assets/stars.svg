@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="174" viewBox="0 0 840 174" role="img" aria-labelledby="title description">
   <title id="title">31,844 stars across public projects</title>
-  <desc id="description">102 stars on all my public repositories and 31,742 on external projects that merged my contributions. Each of the 37 repositories counts once.</desc>
+  <desc id="description">128 stars on my projects and 31,716 on other projects that merged my contributions. Each of the 38 repositories counts once.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif }
     .panel { fill:#f3f7fb }
@@ -49,12 +49,12 @@
       </g>
     </g>
     <g class="label" font-size="20">
-      <text x="436" y="51">Stars on my repos</text>
-      <text x="436" y="137">Stars on other repos</text>
+      <text x="436" y="51">Stars on my projects</text>
+      <text x="436" y="137">Stars on other projects</text>
     </g>
     <g class="number" text-anchor="end" font-size="30" font-weight="700">
-      <text x="809" y="55">102</text>
-      <text x="809" y="141">31,742</text>
+      <text x="809" y="55">128</text>
+      <text x="809" y="141">31,716</text>
     </g>
   </g>
 </svg>

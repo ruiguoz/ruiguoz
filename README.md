@@ -7,14 +7,12 @@ I study generative planning and world models for autonomous driving at **HKUST(G
 ### Open source
 
 <!-- stars:start -->
-![31,844 project stars · 102 on my public repositories + 31,742 on external projects with merged contributions](./assets/stars.svg)
+![31,844 project stars · 128 on my projects + 31,716 on external projects with merged contributions](./assets/stars.svg)
 
-I count all my public repositories and other projects that have merged at least one of my pull requests. Each repository counts once.
+My projects include the **35 public repositories** on my account and **DA-WAM**. Other projects count once they merge a contribution from me.
 
-| Repository | Stars |
+| My projects | Stars |
 |:--|--:|
-| [AtsushiSakai/PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) | 31,178 |
-| [worldbench/awesome-vla-for-ad](https://github.com/worldbench/awesome-vla-for-ad) | 538 |
 | [ruiguoz/NWPU-BEAMER](https://github.com/ruiguoz/NWPU-BEAMER) | 89 |
 | [LeapWM/da-wam](https://github.com/LeapWM/da-wam) | 26 |
 | [ruiguoz/HKUSTGZ-BEAMER](https://github.com/ruiguoz/HKUSTGZ-BEAMER) | 4 |
@@ -26,13 +24,14 @@ I count all my public repositories and other projects that have merged at least 
 | [ruiguoz/job-application-manage-skill](https://github.com/ruiguoz/job-application-manage-skill) | 1 |
 
 <details>
-<summary>My other public repositories (26 with 0 stars)</summary>
+<summary>My other public repositories (27 with 0 stars)</summary>
 
 - [ruiguoz/awesome-vla-for-ad](https://github.com/ruiguoz/awesome-vla-for-ad)
 - [ruiguoz/claw-code](https://github.com/ruiguoz/claw-code)
 - [ruiguoz/CleanDiffuser](https://github.com/ruiguoz/CleanDiffuser)
 - [ruiguoz/contingency-planning](https://github.com/ruiguoz/contingency-planning)
 - [ruiguoz/d2l-zh](https://github.com/ruiguoz/d2l-zh)
+- [ruiguoz/da-wam](https://github.com/ruiguoz/da-wam)
 - [ruiguoz/diffuser](https://github.com/ruiguoz/diffuser)
 - [ruiguoz/diffusers-unet-1d-condition](https://github.com/ruiguoz/diffusers-unet-1d-condition)
 - [ruiguoz/diffusion-models-class-CN](https://github.com/ruiguoz/diffusion-models-class-CN)
@@ -56,6 +55,11 @@ I count all my public repositories and other projects that have merged at least 
 - [ruiguoz/VBD](https://github.com/ruiguoz/VBD)
 
 </details>
+
+| Other projects | Stars |
+|:--|--:|
+| [AtsushiSakai/PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) | 31,178 |
+| [worldbench/awesome-vla-for-ad](https://github.com/worldbench/awesome-vla-for-ad) | 538 |
 
 <sub>Updated 2026-12-24 (UTC+8) · [Daily refresh](https://github.com/ruiguoz/ruiguoz/actions/workflows/stars.yml)</sub>
 <!-- stars:end -->
