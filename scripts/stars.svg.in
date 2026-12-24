@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="174" viewBox="0 0 840 174" role="img" aria-labelledby="title description">
   <title id="title">$total stars across public projects</title>
-  <desc id="description">$personal stars on my repositories and $external stars on $count other projects where I submitted pull requests, including unmerged ones.</desc>
+  <desc id="description">$personal stars on my repositories and $external stars on $count external projects including those with unmerged contributions.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif }
     .panel { fill:#f3f7fb }
@@ -50,7 +50,7 @@
     </g>
     <g class="label" font-size="20">
       <text x="436" y="51">My repositories</text>
-      <text x="436" y="137">Projects I sent PRs to</text>
+      <text x="436" y="137">External projects</text>
     </g>
     <g class="number" text-anchor="end" font-size="30" font-weight="700">
       <text x="809" y="55">$personal</text>

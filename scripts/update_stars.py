@@ -4,7 +4,6 @@ import json
 import os
 import re
 import time
-from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from string import Template
@@ -94,16 +93,18 @@ def collect():
         name = match[1]
         if name.split("/")[0].lower() == USER:
             continue
-        status = "merged" if pr["pull_request"].get("merged_at") else pr["state"]
-        targets.setdefault(name, {})[int(pr["number"])] = status
+        merged = pr["pull_request"].get("merged_at") is not None
+        targets[name] = targets.get(name, False) or merged
 
     projects = {}
-    for name, prs in targets.items():
+    for name, merged in targets.items():
         repo = api(f"repos/{name}")
         if repo["private"] or repo.get("disabled") or repo["id"] in owned:
             continue
         # Different paths may point to the same repository after a rename.
-        projects.setdefault(repo["id"], (repo, {}))[1].update(prs)
+        if repo["id"] in projects:
+            merged = merged or projects[repo["id"]][1]
+        projects[repo["id"]] = repo, merged
     if not owned or not projects:
         raise RuntimeError("No public projects found. Check API access before publishing.")
     return sum(r["stargazers_count"] for r in owned.values()), sorted(
@@ -114,27 +115,20 @@ def collect():
 def render(personal, projects, today):
     external = sum(repo["stargazers_count"] for repo, _ in projects)
     total = f"{personal + external:,}"
-    statuses = Counter(state for _, prs in projects for state in prs.values())
-    if set(statuses) - {"merged", "open", "closed"}:
-        raise ValueError("Unknown pull request state")
-    summary = " · ".join(f"**{statuses[s]}** {s}" for s in ("merged", "open", "closed") if statuses[s])
     svg = Template((ROOT / "scripts/stars.svg.in").read_text(encoding="utf-8")).substitute(
         total=total, personal=f"{personal:,}", external=f"{external:,}", count=len(projects),
         size=min(64, 420 // len(total)))
-    alt = f"{total} project stars · {personal:,} on my repositories + {external:,} on projects I sent PRs to"
+    alt = f"{total} project stars · {personal:,} on my repositories + {external:,} on external projects"
     lines = [
         f"![{alt}](./assets/stars.svg)", "",
-        f"**{len(projects)} external projects** · {summary} pull requests", "",
-        "Each public repository counts once, including projects with unmerged PRs.", "",
-        "<details>", "<summary>Projects and pull requests, ranked by stars</summary>", "",
-        "| Project | Stars | My pull requests |", "|:--|--:|:--|"
+        f"The total includes my public repositories and all {len(projects)} external projects where I submitted changes, including unmerged ones. Each repository counts once.", "",
+        "| Projects with merged contributions | Stars |", "|:--|--:|"
     ]
-    for repo, prs in projects:
-        name, stars = repo["full_name"], repo["stargazers_count"]
-        url = f"https://github.com/{name}"
-        links = " · ".join(f"[#{n}]({url}/pull/{n}) {prs[n]}" for n in sorted(prs, reverse=True))
-        lines.append(f"| [{name}]({url}) | {stars:,} | {links} |")
-    lines.extend(["", "</details>", "",
+    for repo, merged in projects:
+        if merged:
+            name, stars = repo["full_name"], repo["stargazers_count"]
+            lines.append(f"| [{name}](https://github.com/{name}) | {stars:,} |")
+    lines.extend(["",
                   f"<sub>Updated {today} (UTC+8) · [Daily refresh](https://github.com/{USER}/{USER}/actions/workflows/stars.yml)</sub>"])
     return "\n".join(lines), svg
 
