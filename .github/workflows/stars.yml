@@ -1,0 +1,41 @@
+name: Refresh profile stars
+
+on:
+  schedule:
+    - cron: '17 0 * * *'  # 08:17 in Asia/Shanghai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/stars.yml'
+      - 'scripts/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stars
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'ruiguoz/ruiguoz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Collect public repositories and pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_stars.py
+      - name: Publish changes
+        run: |
+          git add -- README.md assets/stars.svg
+          if git diff --cached --quiet; then
+            echo "Profile is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public project stars'
+          git push origin HEAD:main
