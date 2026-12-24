@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="174" viewBox="0 0 840 174" role="img" aria-labelledby="title description">
+  <title id="title">$total stars across public projects</title>
+  <desc id="description">$personal stars on my repositories and $external stars on $count other projects where I submitted pull requests, including unmerged ones.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif }
+    .panel { fill:#f3f7fb }
+    .line { stroke:#d4e1ed }
+    .label { fill:#385069 }
+    .number { fill:#122d49 }
+    .repo { stroke:#2166bd }
+    .pr { stroke:#007c72 }
+    @media (prefers-color-scheme:dark) {
+      .panel { fill:#172330 }
+      .line { stroke:#304357 }
+      .label { fill:#c4d3e2 }
+      .number { fill:#f1f7ff }
+      .repo { stroke:#8bbcff }
+      .pr { stroke:#5edace }
+    }
+  </style>
+  <defs>
+    <clipPath id="bounds"><rect width="840" height="174" rx="18"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#122748"/><stop offset="1" stop-color="#164e68"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="840" height="174" class="panel"/>
+    <rect width="362" height="174" fill="url(#sky)"/>
+    <g fill="none" stroke-width="2">
+      <path d="M164 188Q294 167 313 114T362 51" stroke="#87c4f7" opacity=".38"/>
+      <path d="M164 188Q294 167 319 138T362 111" stroke="#87c4f7" opacity=".48"/>
+      <path d="M164 188Q294 167 291 99T318 -10" stroke="#78a6df" opacity=".4" stroke-dasharray="5 6"/>
+      <path d="M164 188Q294 167 307 104T353 14" stroke="#64ddca" stroke-width="3"/>
+      <circle cx="353" cy="14" r="5" fill="#64ddca"/>
+      <circle cx="353" cy="14" r="11" stroke="#64ddca" opacity=".45"/>
+    </g>
+    <path d="M42 29l4.2 8.5 9.3 1.4-6.7 6.5 1.6 9.2-8.4-4.4-8.4 4.4 1.6-9.2-6.7-6.5 9.3-1.4z" fill="#ffce68"/>
+    <text x="67" y="49" font-size="20" font-weight="600" fill="#e5f2ff">Total project stars</text>
+    <text x="28" y="126" font-size="$size" letter-spacing="-1" fill="white" font-weight="700">$total</text>
+    <path class="line" d="M392 87H810"/>
+    <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <g class="repo" transform="translate(394 33)">
+        <path d="M3 18V4a3 3 0 0 1 3-3h14v16H6a3 3 0 0 0 0 6h14v-6M8 6h7"/>
+      </g>
+      <g class="pr" transform="translate(394 118)">
+        <circle cx="4" cy="4" r="3"/><circle cx="4" cy="21" r="3"/><circle cx="21" cy="21" r="3"/>
+        <path d="M4 7v11M21 18V9q0-5-5-5h-4m4-4-4 4 4 4"/>
+      </g>
+    </g>
+    <g class="label" font-size="20">
+      <text x="436" y="51">My repositories</text>
+      <text x="436" y="137">Projects I sent PRs to</text>
+    </g>
+    <g class="number" text-anchor="end" font-size="30" font-weight="700">
+      <text x="809" y="55">$personal</text>
+      <text x="809" y="141">$external</text>
+    </g>
+  </g>
+</svg>
