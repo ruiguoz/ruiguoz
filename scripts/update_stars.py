@@ -37,23 +37,11 @@ def api(path, **params):
         time.sleep(2 ** (attempt + 1))
 
 
-def public_repos():
-    page = 1
-    while True:
-        batch = api(f"users/{USER}/repos", type="owner", per_page=100, page=page)
-        for repo in batch:
-            if not repo["private"] and not repo.get("disabled") and repo["owner"]["login"].lower() == USER:
-                yield repo
-        if len(batch) < 100:
-            return
-        page += 1
-
-
 def pull_requests():
-    # Search all states. Split large searches into disjoint ranges instead of
+    # Split large searches into disjoint ranges instead of
     # silently accepting GitHub's 1,000-result search limit.
     def window(lo, hi):
-        query = f"is:pr is:public author:{USER} -user:{USER} created:{lo}..{hi}"
+        query = f"is:pr is:merged is:public author:{USER} created:{lo}..{hi}"
         seen = set()
         for page in range(1, 11):
             result = api("search/issues", q=query, sort="created", order="asc",
@@ -82,52 +70,45 @@ def pull_requests():
 
 
 def collect():
-    owned = {r["id"]: r for r in public_repos()}
-    targets = {}
+    targets = set()
     for pr in pull_requests():
         if pr["user"]["login"].lower() != USER:
             raise ValueError("Unexpected PR author")
+        if not pr["pull_request"].get("merged_at"):
+            continue
         match = re.fullmatch(r"https://api\.github\.com/repos/([\w.-]+/[\w.-]+)", pr["repository_url"])
         if not match:
             raise ValueError("Unexpected repository URL")
-        name = match[1]
-        if name.split("/")[0].lower() == USER:
-            continue
-        merged = pr["pull_request"].get("merged_at") is not None
-        targets[name] = targets.get(name, False) or merged
+        targets.add(match[1])
 
     projects = {}
-    for name, merged in targets.items():
+    for name in sorted(targets):
         repo = api(f"repos/{name}")
-        if repo["private"] or repo.get("disabled") or repo["id"] in owned:
-            continue
-        # Different paths may point to the same repository after a rename.
-        if repo["id"] in projects:
-            merged = merged or projects[repo["id"]][1]
-        projects[repo["id"]] = repo, merged
-    if not owned or not projects:
-        raise RuntimeError("No public projects found. Check API access before publishing.")
-    return sum(r["stargazers_count"] for r in owned.values()), sorted(
-        projects.values(), key=lambda pair: (-pair[0]["stargazers_count"], pair[0]["full_name"].lower())
-    )
+        if not repo["private"] and not repo.get("disabled"):
+            # A renamed project may have more than one path but only one ID.
+            projects[repo["id"]] = repo
+    if not projects:
+        raise RuntimeError("No merged projects found. Keeping the previous profile.")
+    return sorted(projects.values(), key=lambda r: (-r["stargazers_count"], r["full_name"].lower()))
 
 
-def render(personal, projects, today):
-    external = sum(repo["stargazers_count"] for repo, _ in projects)
-    total = f"{personal + external:,}"
+def render(projects, today):
+    personal = sum(r["stargazers_count"] for r in projects if r["owner"]["login"].lower() == USER)
+    stars = sum(r["stargazers_count"] for r in projects)
+    external = stars - personal
+    total = f"{stars:,}"
     svg = Template((ROOT / "scripts/stars.svg.in").read_text(encoding="utf-8")).substitute(
         total=total, personal=f"{personal:,}", external=f"{external:,}", count=len(projects),
         size=min(64, 420 // len(total)))
-    alt = f"{total} project stars · {personal:,} on my repositories + {external:,} on external projects"
+    alt = f"{total} stars across {len(projects)} projects with merged contributions · {personal:,} on my repositories + {external:,} on external projects"
     lines = [
         f"![{alt}](./assets/stars.svg)", "",
-        f"The total includes my public repositories and all {len(projects)} external projects where I submitted changes, including unmerged ones. Each repository counts once.", "",
-        "| Projects with merged contributions | Stars |", "|:--|--:|"
+        f"I’ve had contributions merged in **{len(projects)} public repositories**. Each repository counts once.", "",
+        "| Repository | Stars |", "|:--|--:|"
     ]
-    for repo, merged in projects:
-        if merged:
-            name, stars = repo["full_name"], repo["stargazers_count"]
-            lines.append(f"| [{name}](https://github.com/{name}) | {stars:,} |")
+    for repo in projects:
+        name, count = repo["full_name"], repo["stargazers_count"]
+        lines.append(f"| [{name}](https://github.com/{name}) | {count:,} |")
     lines.extend(["",
                   f"<sub>Updated {today} (UTC+8) · [Daily refresh](https://github.com/{USER}/{USER}/actions/workflows/stars.yml)</sub>"])
     return "\n".join(lines), svg
@@ -138,8 +119,8 @@ def main():
     original = readme.read_text(encoding="utf-8")
     if original.count(START) != 1 or original.count(END) != 1 or original.index(END) < original.index(START):
         raise ValueError("Profile markers missing or ambiguous")
-    personal, projects = collect()
-    block, svg = render(personal, projects, datetime.now(ZoneInfo("Asia/Shanghai")).date())
+    projects = collect()
+    block, svg = render(projects, datetime.now(ZoneInfo("Asia/Shanghai")).date())
     updated = original.split(START)[0] + START + "\n" + block + "\n" + END + original.split(END)[1]
     (ROOT / "assets").mkdir(exist_ok=True)
     (ROOT / "assets/stars.svg").write_text(svg, encoding="utf-8")
