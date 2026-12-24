@@ -72,10 +72,8 @@ def pull_requests():
 def collect():
     targets = set()
     for pr in pull_requests():
-        # GitHub author search also returns PRs opened by a delegated agent.
-        # Only include PRs directly authored by the profile owner.
-        if (pr.get("user") or {}).get("login", "").lower() != USER:
-            continue
+        # Use GitHub's author attribution. It includes delegated work even
+        # when the account that opened the PR is Copilot.
         if not pr["pull_request"].get("merged_at"):
             continue
         match = re.fullmatch(r"https://api\.github\.com/repos/([\w.-]+/[\w.-]+)", pr["repository_url"])
