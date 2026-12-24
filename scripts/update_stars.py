@@ -41,7 +41,7 @@ def pull_requests():
     # Split large searches into disjoint ranges instead of
     # silently accepting GitHub's 1,000-result search limit.
     def window(lo, hi):
-        query = f"is:pr is:merged is:public author:{USER} created:{lo}..{hi}"
+        query = f"is:pr is:merged is:public author:{USER} -user:{USER} created:{lo}..{hi}"
         seen = set()
         for page in range(1, 11):
             result = api("search/issues", q=query, sort="created", order="asc",
@@ -69,7 +69,28 @@ def pull_requests():
     yield from window(date(2008, 1, 1), datetime.now(timezone.utc).date())
 
 
+def is_mine(repo):
+    return repo["owner"]["login"].lower() == USER
+
+
+def personal_repositories():
+    # The public user endpoint includes forks and archived repositories.
+    page = 1
+    while True:
+        batch = api(f"users/{USER}/repos", type="owner", sort="full_name",
+                    per_page=100, page=page)
+        for repo in batch:
+            if is_mine(repo) and not repo["private"] and not repo.get("disabled"):
+                yield repo
+        if len(batch) < 100:
+            return
+        page += 1
+
+
 def collect():
+    projects = {repo["id"]: repo for repo in personal_repositories()}
+    if not projects:
+        raise RuntimeError("Empty personal repository list. Keeping the previous profile.")
     targets = set()
     for pr in pull_requests():
         # Use GitHub's author attribution. It includes delegated work even
@@ -79,38 +100,49 @@ def collect():
         match = re.fullmatch(r"https://api\.github\.com/repos/([\w.-]+/[\w.-]+)", pr["repository_url"])
         if not match:
             raise ValueError("Unexpected repository URL")
-        targets.add(match[1])
+        if match[1].split("/")[0].lower() != USER:
+            targets.add(match[1])
 
-    projects = {}
     for name in sorted(targets):
         repo = api(f"repos/{name}")
-        if not repo["private"] and not repo.get("disabled"):
+        if not is_mine(repo) and not repo["private"] and not repo.get("disabled"):
             # A renamed project may have more than one path but only one ID.
             projects[repo["id"]] = repo
-    if not projects:
-        raise RuntimeError("No merged projects found. Keeping the previous profile.")
+    if not any(not is_mine(r) for r in projects.values()):
+        raise RuntimeError("Empty external project list. Keeping the previous profile.")
     return sorted(projects.values(), key=lambda r: (-r["stargazers_count"], r["full_name"].lower()))
 
 
 def render(projects, today):
-    personal = sum(r["stargazers_count"] for r in projects if r["owner"]["login"].lower() == USER)
+    personal = sum(r["stargazers_count"] for r in projects if is_mine(r))
     stars = sum(r["stargazers_count"] for r in projects)
     external = stars - personal
     total = f"{stars:,}"
     svg = Template((ROOT / "scripts/stars.svg.in").read_text(encoding="utf-8")).substitute(
         total=total, personal=f"{personal:,}", external=f"{external:,}", count=len(projects),
         size=min(64, 420 // len(total)))
-    alt = f"{total} stars across {len(projects)} projects with merged contributions · {personal:,} on my repositories + {external:,} on external projects"
+    alt = (f"{total} project stars · {personal:,} on my public repositories "
+           f"+ {external:,} on external projects with merged contributions")
     lines = [
         f"![{alt}](./assets/stars.svg)", "",
-        f"I’ve had contributions merged in **{len(projects)} public repositories**. Each repository counts once.", "",
+        "I count all my public repositories and other projects that have merged "
+        "at least one of my pull requests. Each repository counts once.", "",
         "| Repository | Stars |", "|:--|--:|"
     ]
+    unstarred = []
     for repo in projects:
         name, count = repo["full_name"], repo["stargazers_count"]
-        lines.append(f"| [{name}](https://github.com/{name}) | {count:,} |")
-    lines.extend(["",
-                  f"<sub>Updated {today} (UTC+8) · [Daily refresh](https://github.com/{USER}/{USER}/actions/workflows/stars.yml)</sub>"])
+        link = f"[{name}](https://github.com/{name})"
+        if is_mine(repo) and count == 0:
+            unstarred.append(link)
+        else:
+            lines.append(f"| {link} | {count:,} |")
+    if unstarred:
+        lines.extend(["", "<details>",
+                      f"<summary>My other public repositories ({len(unstarred)} with 0 stars)</summary>",
+                      "", *[f"- {link}" for link in unstarred], "", "</details>"])
+    lines.extend(["", f"<sub>Updated {today} (UTC+8) · "
+                  f"[Daily refresh](https://github.com/{USER}/{USER}/actions/workflows/stars.yml)</sub>"])
     return "\n".join(lines), svg
 
 
