@@ -15,6 +15,8 @@ from zoneinfo import ZoneInfo
 USER = "ruiguoz"
 DA_WAM = "LeapWM/da-wam"
 DA_WAM_ID = 1336527102
+# Feature only these projects in the README; all projects still count in totals.
+FEATURED_PROJECTS = {f"{USER}/nwpu-beamer", DA_WAM.lower()}
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- stars:start -->", "<!-- stars:end -->"
 
@@ -135,15 +137,16 @@ def render(projects, today):
            f"+ {external:,} on external projects with merged contributions")
     mine = []
     external_rows = []
-    unstarred = []
     for repo in projects:
         name, count = repo["full_name"], repo["stargazers_count"]
-        link = f"[{name}](https://github.com/{name})"
-        if is_mine(repo) and count == 0:
-            unstarred.append(link)
+        if is_personal_project(repo):
+            if name.lower() not in FEATURED_PROJECTS:
+                continue
+            rows = mine
         else:
-            rows = mine if is_personal_project(repo) else external_rows
-            rows.append(f"| {link} | {count:,} |")
+            rows = external_rows
+        link = f"[{name}](https://github.com/{name})"
+        rows.append(f"| {link} | {count:,} |")
     owned = sum(is_mine(repo) for repo in projects)
     extra = " and **DA-WAM**" if any(r["id"] == DA_WAM_ID and not is_mine(r) for r in projects) else ""
     lines = [
@@ -152,10 +155,6 @@ def render(projects, today):
         "Other projects count once they merge a contribution from me.", "",
         "| My projects | Stars |", "|:--|--:|", *mine
     ]
-    if unstarred:
-        lines.extend(["", "<details>",
-                      f"<summary>My other public repositories ({len(unstarred)} with 0 stars)</summary>",
-                      "", *[f"- {link}" for link in unstarred], "", "</details>"])
     lines.extend(["", "| Other projects | Stars |", "|:--|--:|", *external_rows])
     lines.extend(["", f"<sub>Updated {today} (UTC+8) · "
                   f"[Daily refresh](https://github.com/{USER}/{USER}/actions/workflows/stars.yml)</sub>"])
