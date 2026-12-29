@@ -7,7 +7,7 @@ I study generative planning and world models for autonomous driving at **HKUST(G
 ### Open source
 
 <!-- stars:start -->
-![31,876 project stars · 130 on my projects + 31,746 on external projects with merged contributions](./assets/stars.svg)
+![31,916 project stars · 130 on my projects + 31,786 on external projects with merged contributions](./assets/stars.svg)
 
 My projects include the **34 public repositories** on my account and **DA-WAM**. Other projects count once they merge a contribution from me.
 
@@ -18,10 +18,10 @@ My projects include the **34 public repositories** on my account and **DA-WAM**.
 
 | Other projects | Stars |
 |:--|--:|
-| [AtsushiSakai/PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) | 31,206 |
+| [AtsushiSakai/PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) | 31,246 |
 | [worldbench/awesome-vla-for-ad](https://github.com/worldbench/awesome-vla-for-ad) | 540 |
 
-<sub>Updated 2026-12-28 (UTC+8) · [Daily refresh](https://github.com/ruiguoz/ruiguoz/actions/workflows/stars.yml)</sub>
+<sub>Updated 2026-12-29 (UTC+8) · [Daily refresh](https://github.com/ruiguoz/ruiguoz/actions/workflows/stars.yml)</sub>
 <!-- stars:end -->
 
 <details>
